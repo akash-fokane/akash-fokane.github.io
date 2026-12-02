@@ -7,7 +7,7 @@
   var themeMeta = document.querySelector('meta[name="theme-color"]');
   function applyTheme(t) {
     root.dataset.theme = t;
-    if (themeMeta) themeMeta.setAttribute('content', t === 'light' ? '#f7f7f4' : '#111113');
+    if (themeMeta) themeMeta.setAttribute('content', t === 'light' ? '#f6f4ef' : '#111113');
   }
   applyTheme(root.dataset.theme || 'dark');
   document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
@@ -102,7 +102,7 @@
     });
   }
 
-  /* ---------- cursor glow + card spotlight (mouse only) ---------- */
+  /* ---------- cursor glow (mouse only) ---------- */
   var glowEl = document.getElementById('cursorGlow');
   if (finePointer && glowEl) {
     var glow = glowEl;
@@ -122,15 +122,85 @@
       if (!glowRunning) { glowRunning = true; requestAnimationFrame(animateGlow); }
     }, { passive: true });
     document.addEventListener('mouseleave', function () { glow.classList.remove('on'); });
-
-    document.querySelectorAll('.feat-card').forEach(function (card) {
-      card.addEventListener('mousemove', function (e) {
-        var r = card.getBoundingClientRect();
-        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-      });
-    });
   }
+
+  /* ---------- reading time (write-up pages) ---------- */
+  var article = document.querySelector('.article');
+  var meta = article && article.querySelector('.meta');
+  if (meta) {
+    var words = article.textContent.trim().split(/\s+/).length;
+    var rt = document.createElement('span');
+    rt.textContent = Math.max(1, Math.round(words / 220)) + ' min read';
+    meta.appendChild(rt);
+  }
+
+  /* ---------- GitHub repo data (public API, no token) ---------- */
+  function fetchRepo(full) {
+    var key = 'gh:' + full;
+    try {
+      var cached = sessionStorage.getItem(key);
+      if (cached) return Promise.resolve(JSON.parse(cached));
+    } catch (e) {}
+    return fetch('https://api.github.com/repos/' + full, { headers: { Accept: 'application/vnd.github+json' } })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) {
+        var repo = {
+          description: d.description,
+          language: d.language,
+          stars: d.stargazers_count,
+          pushed: d.pushed_at
+        };
+        try { sessionStorage.setItem(key, JSON.stringify(repo)); } catch (e) {}
+        return repo;
+      });
+  }
+
+  function timeAgo(iso) {
+    var days = Math.floor((Date.now() - new Date(iso).getTime()) / 86400000);
+    if (days < 1) return 'today';
+    if (days === 1) return 'yesterday';
+    if (days < 30) return days + ' days ago';
+    var months = Math.floor(days / 30);
+    if (months < 12) return months + (months === 1 ? ' month ago' : ' months ago');
+    var years = Math.floor(days / 365);
+    return years + (years === 1 ? ' year ago' : ' years ago');
+  }
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  }
+
+  /* repo card on write-up pages */
+  document.querySelectorAll('.repo-card[data-repo]').forEach(function (card) {
+    fetchRepo(card.dataset.repo).then(function (repo) {
+      var desc = card.querySelector('.repo-desc');
+      if (repo.description && desc) { desc.textContent = repo.description; desc.hidden = false; }
+      var meta = card.querySelector('.repo-meta');
+      meta.textContent = '';
+      if (repo.language) {
+        var lang = el('span', 'repo-lang', repo.language);
+        meta.appendChild(lang);
+      }
+      if (repo.stars > 0) meta.appendChild(el('span', null, '★ ' + repo.stars));
+      if (repo.pushed) meta.appendChild(el('span', null, 'updated ' + timeAgo(repo.pushed)));
+      meta.appendChild(el('span', 'repo-go', 'GitHub ↗'));
+    }).catch(function () { /* keep the static fallback */ });
+  });
+
+  /* homepage: show "updated …" only for recently active repos */
+  var ACTIVE_DAYS = 60;
+  document.querySelectorAll('[data-repo-activity]').forEach(function (stack) {
+    fetchRepo(stack.dataset.repoActivity).then(function (repo) {
+      if (!repo.pushed) return;
+      var days = (Date.now() - new Date(repo.pushed).getTime()) / 86400000;
+      if (days <= ACTIVE_DAYS) {
+        stack.appendChild(el('span', 'feat-updated', ' · updated ' + timeAgo(repo.pushed)));
+      }
+    }).catch(function () {});
+  });
 
   /* ---------- copy email ---------- */
   var copyBtn = document.getElementById('copyEmail');

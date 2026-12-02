@@ -53,7 +53,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500;600;700&family=Alegreya+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,600;1,400&family=Alegreya+Sans:wght@400;500&family=JetBrains+Mono:wght@400&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -106,7 +106,7 @@
     <main class="content">
 
       <section id="projects" class="reveal">
-        <h2 class="num-label"><span>01</span><span class="rule"></span><span class="txt">Projects</span></h2>
+        <h2 class="num-label"><span class="num">01</span><span class="txt">Projects</span></h2>
 
         <p class="proj-sublabel">Currently building</p>
         <div class="building" data-stagger>
@@ -128,11 +128,11 @@
 
         <p class="proj-sublabel">Featured</p>
         <div class="featured" data-stagger>
-          <!-- Add repo links once URLs are known:
-               <a href="https://github.com/akash-fokane/REPO" target="_blank" rel="noopener">Repo</a> -->
+          <!-- Repo link: <a href="https://github.com/akash-fokane/REPO" target="_blank" rel="noopener">Repo</a>
+               Add data-repo-activity="akash-fokane/REPO" to .feat-stack to show "updated …" when recently active. -->
           <article class="feat-card">
             <p class="feat-tag">Firmware</p>
-            <h3 class="feat-title">Multi-Interface Bootloader for TI C2000</h3>
+            <h3 class="feat-title"><a href="projects/c2000-bootloader.html">Multi-Interface Bootloader for TI C2000</a></h3>
             <p class="feat-desc">Custom bootloader for the TMS320F28379D that updates application firmware over
               Ethernet, CAN and Dual-Port RAM, with checksum-based integrity checks before the new image is accepted.
               Built for production railway traction controllers at Hind Rectifiers.</p>
@@ -144,13 +144,14 @@
 
           <article class="feat-card">
             <p class="feat-tag">Systems / C++</p>
-            <h3 class="feat-title">CHIP-8 Emulator</h3>
+            <h3 class="feat-title"><a href="projects/chip8-emulator.html">CHIP-8 Emulator</a></h3>
             <p class="feat-desc">Built a CHIP-8 emulator in C++ implementing 35+ opcodes via function-pointer dispatch
               tables for fast decoding, alongside real-time timer synchronization and raylib-based graphics rendering.
             </p>
             <div class="feat-foot">
-              <span class="feat-stack">C++ · Raylib · Emulation</span>
-              <div class="feat-links"><a href="projects/chip8-emulator.html">Write-up</a></div>
+              <span class="feat-stack" data-repo-activity="akash-fokane/CHIP8_Emulator">C++ · Raylib · Emulation</span>
+              <div class="feat-links"><a href="projects/chip8-emulator.html">Write-up</a><a
+                  href="https://github.com/akash-fokane/CHIP8_Emulator" target="_blank" rel="noopener">Repo</a></div>
             </div>
           </article>
 
@@ -170,7 +171,9 @@
             <p class="feat-desc">Implemented a multi-floor elevator controller in SystemVerilog using a FSM and the SCAN
               algorithm for movement direction, door sequencing, and arbitration of requests.</p>
             <div class="feat-foot">
-              <span class="feat-stack">SystemVerilog · FSM · RTL</span>
+              <span class="feat-stack" data-repo-activity="akash-fokane/elevator-controller">SystemVerilog · FSM · RTL</span>
+              <div class="feat-links"><a href="https://github.com/akash-fokane/elevator-controller" target="_blank"
+                  rel="noopener">Repo</a></div>
             </div>
           </article>
 
@@ -187,7 +190,7 @@
       </section>
 
       <section id="experience" class="reveal">
-        <h2 class="num-label"><span>02</span><span class="rule"></span><span class="txt">Experience</span></h2>
+        <h2 class="num-label"><span class="num">02</span><span class="txt">Experience</span></h2>
 
         <div class="timeline" data-stagger>
           <article class="tl-item">
@@ -237,7 +240,7 @@
       </section>
 
       <section id="skills" class="reveal">
-        <h2 class="num-label"><span>03</span><span class="rule"></span><span class="txt">Technical Skills</span></h2>
+        <h2 class="num-label"><span class="num">03</span><span class="txt">Technical Skills</span></h2>
 
         <dl class="skills" data-stagger>
           <div class="skill-row">
@@ -265,7 +268,7 @@
       </section>
 
       <section id="contact" class="reveal">
-        <h2 class="num-label"><span>04</span><span class="rule"></span><span class="txt">Contact</span></h2>
+        <h2 class="num-label"><span class="num">04</span><span class="txt">Contact</span></h2>
         <p class="status"><span class="status-dot" aria-hidden="true"></span>Open to firmware security, embedded
           systems and AI security roles.</p>
         <div class="contact-links">
@@ -278,7 +281,7 @@
         </div>
       </section>
 
-      <footer class="content-footer">Akash Fokane — Last Updated Nov 2026</footer>
+      <footer class="content-footer"><span>© 2026 Akash Fokane</span><span>Last updated Nov 2026</span></footer>
 
     </main>
 
