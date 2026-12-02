@@ -17,12 +17,15 @@
 
 <body>
 
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
   <div class="shell">
 
     <aside class="sidebar">
       <div>
         <h1 class="sb-top-name">Akash Fokane</h1>
-        <p class="sb-role">Embedded Firmware Engineer</p>
+        <p class="sb-role"><span id="typed" data-text="Embedded Firmware Engineer">Embedded Firmware Engineer</span><span class="caret" aria-hidden="true"></span></p>
 
         <nav class="sb-nav" id="sbNav">
           <a href="#resume" data-target="resume"><span class="tick"></span><span class="label">Resume</span></a>
@@ -55,7 +58,7 @@
       <section id="resume" class="reveal">
         <p class="num-label"><span>01</span><span class="rule"></span><span class="txt">Technical Skills</span></p>
 
-        <dl class="skills">
+        <dl class="skills" data-stagger>
           <div class="skill-row">
             <dt>Languages</dt>
             <dd><b>Embedded C</b>, C++, Python, MATLAB, Assembly, SystemVerilog, Verilog</dd>
@@ -78,7 +81,7 @@
       <section id="experience" class="reveal">
         <p class="num-label"><span>02</span><span class="rule"></span><span class="txt">Experience</span></p>
 
-        <div class="timeline">
+        <div class="timeline" data-stagger>
           <div class="tl-item">
             <div class="tl-head">
               <div><span class="tl-role">Embedded Engineer</span> · <span class="tl-org">Hind Rectifiers</span></div>
@@ -129,7 +132,7 @@
         <p class="num-label"><span>03</span><span class="rule"></span><span class="txt">Projects</span></p>
 
         <p class="proj-sublabel">Featured</p>
-        <div class="featured">
+        <div class="featured" data-stagger>
           <div class="feat-card">
             <div class="feat-title">CHIP-8 Emulator</div>
             <p class="feat-desc">Built a CHIP-8 emulator in C++ implementing 35+ opcodes via function-pointer dispatch
@@ -179,10 +182,12 @@
 
       <section id="contact" class="reveal">
         <p class="num-label"><span>04</span><span class="rule"></span><span class="txt">Contact</span></p>
-        <p class="intro" style="margin-bottom:24px; color:var(--text-dim); font-size:15.5px;">Open to embedded and
-          firmware roles.</p>
+        <p class="status"><span class="status-dot" aria-hidden="true"></span>Open to embedded and firmware roles.</p>
         <div class="contact-links">
-          <a href="mailto:akashfokane2507@gmail.com">akashfokane2507@gmail.com</a>
+          <div class="email-row">
+            <a href="mailto:akashfokane2507@gmail.com">akashfokane2507@gmail.com</a>
+            <button class="copy-btn" id="copyEmail" type="button" data-email="akashfokane2507@gmail.com">copy</button>
+          </div>
           <a href="https://github.com/akash-fokane" target="_blank" rel="noopener">github.com/akash-fokane</a>
           <a href="https://linkedin.com/in/akashfokane" target="_blank" rel="noopener">linkedin.com/in/akashfokane</a>
         </div>
