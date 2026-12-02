@@ -4,9 +4,52 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Akash Fokane</title>
+  <title>Akash Fokane — Firmware &amp; Embedded Engineer</title>
   <meta name="description"
-    content="Portfolio of an embedded systems engineer — firmware, RTOS, and hardware/software integration.">
+    content="Akash Fokane — embedded firmware engineer (IIT Bombay) building bootloaders, drivers and CAN/Ethernet stacks on TI C2000, now focused on firmware security and secure boot.">
+  <meta name="author" content="Akash Fokane">
+  <link rel="canonical" href="https://akash-fokane.github.io/">
+  <meta name="theme-color" content="#111113">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t;}catch(e){}</script>
+
+  <!-- Open Graph / social previews -->
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Akash Fokane">
+  <meta property="og:title" content="Akash Fokane — Firmware & Embedded Security Engineer">
+  <meta property="og:description"
+    content="Embedded firmware engineer building bootloaders, drivers and CAN/Ethernet stacks — now focused on firmware security, secure boot and AI on the edge.">
+  <meta property="og:url" content="https://akash-fokane.github.io/">
+  <meta property="og:image" content="https://akash-fokane.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Akash Fokane — Firmware & Embedded Security Engineer">
+  <meta name="twitter:description"
+    content="Embedded firmware engineer building bootloaders, drivers and CAN/Ethernet stacks — now focused on firmware security.">
+  <meta name="twitter:image" content="https://akash-fokane.github.io/og-image.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Akash Fokane",
+    "url": "https://akash-fokane.github.io/",
+    "jobTitle": "Embedded Firmware Engineer",
+    "worksFor": { "@type": "Organization", "name": "Hind Rectifiers" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Indian Institute of Technology Bombay" },
+    "sameAs": [
+      "https://github.com/akash-fokane",
+      "https://linkedin.com/in/akashfokane"
+    ],
+    "knowsAbout": [
+      "Embedded C", "Firmware Development", "Firmware Security", "Secure Boot", "Bootloaders",
+      "Embedded Systems Security", "CAN bus", "Ethernet", "SPI", "TI C2000", "ARM Cortex-M",
+      "SystemVerilog", "FPGA", "Fuzzing", "TinyML"
+    ]
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -22,67 +65,132 @@
 
   <div class="shell">
 
-    <aside class="sidebar">
+    <header class="sidebar">
       <div>
         <h1 class="sb-top-name">Akash Fokane</h1>
-        <p class="sb-role"><span id="typed" data-text="Embedded Firmware Engineer">Embedded Firmware Engineer</span><span class="caret" aria-hidden="true"></span></p>
+        <p class="sb-role"><span id="typed" data-text="Firmware &amp; Embedded Security">Firmware &amp; Embedded
+            Security</span><span class="caret" aria-hidden="true"></span></p>
+        <p class="sb-bio">I build firmware for railway traction systems — bootloaders, drivers, CAN and Ethernet
+          stacks.</p>
 
-        <nav class="sb-nav" id="sbNav">
-          <a href="#resume" data-target="resume"><span class="tick"></span><span class="label">Resume</span></a>
+        <nav class="sb-nav" id="sbNav" aria-label="Sections">
+          <a href="#projects" data-target="projects"><span class="tick"></span><span class="label">Projects</span></a>
           <a href="#experience" data-target="experience"><span class="tick"></span><span
               class="label">Experience</span></a>
-          <a href="#projects" data-target="projects"><span class="tick"></span><span class="label">Projects</span></a>
+          <a href="#skills" data-target="skills"><span class="tick"></span><span class="label">Skills</span></a>
           <a href="#contact" data-target="contact"><span class="tick"></span><span class="label">Contact</span></a>
         </nav>
       </div>
 
       <div class="sb-bottom">
-        <a class="sb-resume" href="akash-resume.pdf" target="_blank">Resume (PDF) →</a>
+        <a class="sb-resume" href="Akash-Fokane-Firmware-Engineer-Resume.pdf" target="_blank">Resume (PDF) →</a>
         <div class="sb-socials">
           <a href="https://github.com/akash-fokane" target="_blank" rel="noopener">GitHub</a>
           <a href="https://linkedin.com/in/akashfokane" target="_blank" rel="noopener">LinkedIn</a>
           <a href="mailto:akashfokane2507@gmail.com">Email</a>
+          <button class="theme-toggle" type="button" aria-label="Toggle light/dark theme" data-theme-toggle>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
         </div>
       </div>
-    </aside>
+    </header>
 
-    <nav class="mobile-nav" id="mobileNav">
-      <a href="#resume" data-target="resume">Resume</a>
-      <a href="#experience" data-target="experience">Experience</a>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Sections">
       <a href="#projects" data-target="projects">Projects</a>
+      <a href="#experience" data-target="experience">Experience</a>
+      <a href="#skills" data-target="skills">Skills</a>
       <a href="#contact" data-target="contact">Contact</a>
     </nav>
 
     <main class="content">
 
-      <section id="resume" class="reveal">
-        <p class="num-label"><span>01</span><span class="rule"></span><span class="txt">Technical Skills</span></p>
+      <section id="projects" class="reveal">
+        <h2 class="num-label"><span>01</span><span class="rule"></span><span class="txt">Projects</span></h2>
 
-        <dl class="skills" data-stagger>
-          <div class="skill-row">
-            <dt>Languages</dt>
-            <dd><b>Embedded C</b>, C++, Python, MATLAB, Assembly, SystemVerilog, Verilog</dd>
+        <p class="proj-sublabel">Currently building</p>
+        <div class="building" data-stagger>
+          <div class="build-row">
+            <div class="build-main">
+              <span class="build-title">Fuzzing the CHIP-8 emulator</span>
+              <span class="build-desc">libFuzzer + AddressSanitizer against the ROM loader and opcode decoder</span>
+            </div>
+            <span class="pill">planned</span>
           </div>
-          <div class="skill-row">
-            <dt>Platforms</dt>
-            <dd><b>TI C2000 (TMS320F28379D)</b>, ARM Cortex-M (Tiva C), 8051, Altera MAX10, Krypton CPLD</dd>
+          <div class="build-row">
+            <div class="build-main">
+              <span class="build-title">CAN bus intrusion detection with TinyML</span>
+              <span class="build-desc">Detect spoofing and flood attacks on-device with a small anomaly model</span>
+            </div>
+            <span class="pill">planned</span>
           </div>
-          <div class="skill-row">
-            <dt>Protocols</dt>
-            <dd>CAN, SPI, UART, I2C, Ethernet, MVB</dd>
-          </div>
-          <div class="skill-row">
-            <dt>Tools</dt>
-            <dd>CMake, Git, JTAG, CCS, ModelSim, Quartus Prime, Ngspice</dd>
-          </div>
-        </dl>
+        </div>
+
+        <p class="proj-sublabel">Featured</p>
+        <div class="featured" data-stagger>
+          <!-- Add repo links once URLs are known:
+               <a href="https://github.com/akash-fokane/REPO" target="_blank" rel="noopener">Repo</a> -->
+          <article class="feat-card">
+            <p class="feat-tag">Firmware</p>
+            <h3 class="feat-title">Multi-Interface Bootloader for TI C2000</h3>
+            <p class="feat-desc">Custom bootloader for the TMS320F28379D that updates application firmware over
+              Ethernet, CAN and Dual-Port RAM, with checksum-based integrity checks before the new image is accepted.
+              Built for production railway traction controllers at Hind Rectifiers.</p>
+            <div class="feat-foot">
+              <span class="feat-stack">TI C2000 · C · Ethernet · CAN · DPRAM</span>
+              <div class="feat-links"><a href="projects/c2000-bootloader.html">Write-up</a></div>
+            </div>
+          </article>
+
+          <article class="feat-card">
+            <p class="feat-tag">Systems / C++</p>
+            <h3 class="feat-title">CHIP-8 Emulator</h3>
+            <p class="feat-desc">Built a CHIP-8 emulator in C++ implementing 35+ opcodes via function-pointer dispatch
+              tables for fast decoding, alongside real-time timer synchronization and raylib-based graphics rendering.
+            </p>
+            <div class="feat-foot">
+              <span class="feat-stack">C++ · Raylib · Emulation</span>
+              <div class="feat-links"><a href="projects/chip8-emulator.html">Write-up</a></div>
+            </div>
+          </article>
+
+          <article class="feat-card">
+            <p class="feat-tag">Hardware / FPGA</p>
+            <h3 class="feat-title">JPEG Encoder on FPGA</h3>
+            <p class="feat-desc">Simulated JPEG image compression algorithm using Verilog and utilized MAX10-FPGA for
+              hardware implementation, achieving a 70% compression ratio while maintaining visual quality.</p>
+            <div class="feat-foot">
+              <span class="feat-stack">Verilog · MAX10 FPGA · Hardware</span>
+            </div>
+          </article>
+
+          <article class="feat-card">
+            <p class="feat-tag">RTL</p>
+            <h3 class="feat-title">Elevator Controller</h3>
+            <p class="feat-desc">Implemented a multi-floor elevator controller in SystemVerilog using a FSM and the SCAN
+              algorithm for movement direction, door sequencing, and arbitration of requests.</p>
+            <div class="feat-foot">
+              <span class="feat-stack">SystemVerilog · FSM · RTL</span>
+            </div>
+          </article>
+
+          <article class="feat-card">
+            <p class="feat-tag">VLSI</p>
+            <h3 class="feat-title">16-Bit Multiplier &amp; Accumulator Circuit</h3>
+            <p class="feat-desc">Designed a 16-bit MAC circuit using the Dadda Algorithm and a Brent Kung logarithmic
+              adder for optimized area-time complexity, verified rigorously via GHDL simulations.</p>
+            <div class="feat-foot">
+              <span class="feat-stack">VHDL · GHDL · VLSI</span>
+            </div>
+          </article>
+        </div>
       </section>
 
       <section id="experience" class="reveal">
-        <p class="num-label"><span>02</span><span class="rule"></span><span class="txt">Experience</span></p>
+        <h2 class="num-label"><span>02</span><span class="rule"></span><span class="txt">Experience</span></h2>
 
         <div class="timeline" data-stagger>
-          <div class="tl-item">
+          <article class="tl-item">
             <div class="tl-head">
               <div><span class="tl-role">Embedded Engineer</span> · <span class="tl-org">Hind Rectifiers</span></div>
               <div class="tl-date">Jul 2024 — Present</div>
@@ -98,9 +206,9 @@
                 DPRAM with checksum-based data integrity checks.</li>
             </ul>
             <div class="tl-stack">TI C2000 · C · Ethernet · CAN · SPI · DPRAM</div>
-          </div>
+          </article>
 
-          <div class="tl-item">
+          <article class="tl-item">
             <div class="tl-head">
               <div><span class="tl-role">Hardware Engineer</span> · <span class="tl-org">Samsung Semiconductor India
                   Research</span></div>
@@ -113,9 +221,9 @@
                 and edge conditions, streamlining debugging.</li>
             </ul>
             <div class="tl-stack">SystemVerilog · Verification · Hardware Design</div>
-          </div>
+          </article>
 
-          <div class="tl-item">
+          <article class="tl-item">
             <div class="tl-head">
               <div><span class="tl-role">Dual Degree (B.Tech + M.Tech), Electrical Engineering</span> · <span
                   class="tl-org">IIT Bombay</span></div>
@@ -124,65 +232,42 @@
             <ul>
               <li>Specialized in Integrated Circuits with a CGPA of 8.0/10.</li>
             </ul>
-          </div>
+          </article>
         </div>
       </section>
 
-      <section id="projects" class="reveal">
-        <p class="num-label"><span>03</span><span class="rule"></span><span class="txt">Projects</span></p>
+      <section id="skills" class="reveal">
+        <h2 class="num-label"><span>03</span><span class="rule"></span><span class="txt">Technical Skills</span></h2>
 
-        <p class="proj-sublabel">Featured</p>
-        <div class="featured" data-stagger>
-          <div class="feat-card">
-            <div class="feat-title">CHIP-8 Emulator</div>
-            <p class="feat-desc">Built a CHIP-8 emulator in C++ implementing 35+ opcodes via function-pointer dispatch
-              tables for fast decoding, alongside real-time timer synchronization and raylib-based graphics rendering.
-            </p>
-            <div class="feat-foot">
-              <span class="feat-stack">C++ · Raylib · Emulation</span>
-              <div class="feat-links"><a href="https://github.com/akash-fokane" target="_blank" rel="noopener">Repo</a>
-              </div>
-            </div>
+        <dl class="skills" data-stagger>
+          <div class="skill-row">
+            <dt>Languages</dt>
+            <dd><b>Embedded C</b>, C++, Python, MATLAB, Assembly, SystemVerilog, Verilog</dd>
           </div>
-
-          <div class="feat-card">
-            <div class="feat-title">JPEG Encoder on FPGA</div>
-            <p class="feat-desc">Simulated JPEG image compression algorithm using Verilog and utilized MAX10-FPGA for
-              hardware implementation, achieving a 70% compression ratio while maintaining visual quality.</p>
-            <div class="feat-foot">
-              <span class="feat-stack">Verilog · MAX10 FPGA · Hardware</span>
-              <div class="feat-links"><a href="https://github.com/akash-fokane" target="_blank" rel="noopener">Repo</a>
-              </div>
-            </div>
+          <div class="skill-row">
+            <dt>Platforms</dt>
+            <dd><b>TI C2000 (TMS320F28379D)</b>, ARM Cortex-M (Tiva C), 8051, Altera MAX10, Krypton CPLD</dd>
           </div>
-
-          <div class="feat-card">
-            <div class="feat-title">Elevator Controller</div>
-            <p class="feat-desc">Implemented a multi-floor elevator controller in SystemVerilog using a FSM and the SCAN
-              algorithm for movement direction, door sequencing, and arbitration of requests.</p>
-            <div class="feat-foot">
-              <span class="feat-stack">SystemVerilog · FSM · RTL</span>
-              <div class="feat-links"><a href="https://github.com/akash-fokane" target="_blank" rel="noopener">Repo</a>
-              </div>
-            </div>
+          <div class="skill-row">
+            <dt>Protocols</dt>
+            <dd>CAN, SPI, UART, I2C, Ethernet, MVB</dd>
           </div>
-
-          <div class="feat-card">
-            <div class="feat-title">16-Bit Multiplier & Accumulator Circuit</div>
-            <p class="feat-desc">Designed a 16-bit MAC circuit using the Dadda Algorithm and a Brent Kung logarithmic
-              adder for optimized area-time complexity, verified rigorously via GHDL simulations.</p>
-            <div class="feat-foot">
-              <span class="feat-stack">VHDL · GHDL · VLSI</span>
-              <div class="feat-links"><a href="https://github.com/akash-fokane" target="_blank" rel="noopener">Repo</a>
-              </div>
-            </div>
+          <div class="skill-row">
+            <dt>Security</dt>
+            <dd><b>Bootloaders &amp; firmware update</b>, integrity checks (CRC/checksum), JTAG debugging; learning
+              secure boot, fuzzing and firmware reverse engineering</dd>
           </div>
-        </div>
+          <div class="skill-row">
+            <dt>Tools</dt>
+            <dd>CMake, Git, JTAG, CCS, ModelSim, Quartus Prime, Ngspice</dd>
+          </div>
+        </dl>
       </section>
 
       <section id="contact" class="reveal">
-        <p class="num-label"><span>04</span><span class="rule"></span><span class="txt">Contact</span></p>
-        <p class="status"><span class="status-dot" aria-hidden="true"></span>Open to embedded and firmware roles.</p>
+        <h2 class="num-label"><span>04</span><span class="rule"></span><span class="txt">Contact</span></h2>
+        <p class="status"><span class="status-dot" aria-hidden="true"></span>Open to firmware security, embedded
+          systems and AI security roles.</p>
         <div class="contact-links">
           <div class="email-row">
             <a href="mailto:akashfokane2507@gmail.com">akashfokane2507@gmail.com</a>
@@ -193,13 +278,13 @@
         </div>
       </section>
 
-      <div class="content-footer">Akash Fokane — Last Updated Aug 2026</div>
+      <footer class="content-footer">Akash Fokane — Last Updated Nov 2026</footer>
 
     </main>
 
   </div>
 
-  <script src="script.js"> </script>
+  <script src="script.js"></script>
 
 </body>
 

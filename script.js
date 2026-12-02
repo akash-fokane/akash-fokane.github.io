@@ -2,6 +2,22 @@
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
+  /* ---------- theme toggle ---------- */
+  var root = document.documentElement;
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+  function applyTheme(t) {
+    root.dataset.theme = t;
+    if (themeMeta) themeMeta.setAttribute('content', t === 'light' ? '#f7f7f4' : '#111113');
+  }
+  applyTheme(root.dataset.theme || 'dark');
+  document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var next = root.dataset.theme === 'light' ? 'dark' : 'light';
+      applyTheme(next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+  });
+
   /* ---------- active nav link ---------- */
   var sections = document.querySelectorAll('main section[id]');
   var navLinks = document.querySelectorAll('#sbNav a, #mobileNav a');
@@ -35,6 +51,7 @@
   var progress = document.getElementById('progress');
   var ticking = false;
   function updateProgress() {
+    if (!progress) return;
     var max = document.documentElement.scrollHeight - window.innerHeight;
     var p = max > 0 ? window.scrollY / max : 0;
     progress.style.transform = 'scaleX(' + p + ')';
@@ -86,8 +103,9 @@
   }
 
   /* ---------- cursor glow + card spotlight (mouse only) ---------- */
-  if (finePointer) {
-    var glow = document.getElementById('cursorGlow');
+  var glowEl = document.getElementById('cursorGlow');
+  if (finePointer && glowEl) {
+    var glow = glowEl;
     var gx = 0, gy = 0, tx = 0, ty = 0, glowRunning = false;
     function animateGlow() {
       gx += (tx - gx) * 0.12;

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multi-Interface Bootloader for TI C2000 (TMS320F28379D) — Akash Fokane</title>
+  <meta name="description"
+    content="A custom bootloader for the TI TMS320F28379D that updates firmware over Ethernet, CAN and Dual-Port RAM with checksum-based integrity checks.">
+  <meta name="author" content="Akash Fokane">
+  <link rel="canonical" href="https://akash-fokane.github.io/projects/c2000-bootloader.html">
+  <meta name="theme-color" content="#111113">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t;}catch(e){}</script>
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Akash Fokane">
+  <meta property="og:title" content="Multi-Interface Bootloader for TI C2000">
+  <meta property="og:description"
+    content="Firmware updates over Ethernet, CAN and Dual-Port RAM on the TMS320F28379D, with checksum-based integrity checks.">
+  <meta property="og:url" content="https://akash-fokane.github.io/projects/c2000-bootloader.html">
+  <meta property="og:image" content="https://akash-fokane.github.io/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Multi-Interface Bootloader for TI C2000 (TMS320F28379D)",
+    "description": "A custom bootloader for the TMS320F28379D that updates firmware over Ethernet, CAN and Dual-Port RAM with checksum-based integrity checks.",
+    "author": { "@type": "Person", "name": "Akash Fokane", "url": "https://akash-fokane.github.io/" },
+    "datePublished": "2026-11-23",
+    "dateModified": "2026-11-23",
+    "url": "https://akash-fokane.github.io/projects/c2000-bootloader.html"
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500;600;700&family=Alegreya+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <div class="article-wrap">
+    <nav class="article-top" aria-label="Site">
+      <a class="home" href="../">Akash Fokane</a>
+      <div class="article-top-right">
+        <a href="../#projects">← All projects</a>
+        <button class="theme-toggle" type="button" aria-label="Toggle light/dark theme" data-theme-toggle>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <article class="article">
+      <header>
+        <p class="feat-tag">Firmware · Professional work</p>
+        <h1>Multi-Interface Bootloader for TI C2000</h1>
+        <p class="lede">A custom bootloader for the TMS320F28379D that lets controllers in a railway traction system
+          receive new application firmware over Ethernet, CAN or Dual-Port RAM, and verifies each image before
+          accepting it.</p>
+        <div class="meta">
+          <span class="pill pill-shipped">shipped</span>
+          <span>TI C2000 · C · Ethernet · CAN · DPRAM (EMIF)</span>
+          <span>Hind Rectifiers · 2024–present</span>
+        </div>
+      </header>
+
+      <p class="todo">Built at work. This page only describes the general design and leaves out proprietary details.</p>
+
+      <h2>Problem</h2>
+      <p>Controllers in the system needed firmware updates without a JTAG probe, using the communication links
+        already in the system: Ethernet, CAN and shared Dual-Port RAM.</p>
+
+      <h2>What I built</h2>
+      <ul>
+        <li><strong>Three update paths:</strong> Ethernet, CAN, and Dual-Port RAM mapped through the EMIF module.</li>
+        <li><strong>Integrity checks:</strong> a checksum over the received image, so a corrupted or incomplete
+          transfer isn't accepted as valid firmware.</li>
+      </ul>
+
+      <p class="todo">TODO (Akash): add the flash layout, the update handshake/sequence, how a failed update is
+        handled, and any numbers you can share (image size, update time per interface).</p>
+
+      <h2>What I learned</h2>
+      <p class="todo">TODO (Akash): a few honest takeaways, e.g. what was hardest to debug, what you'd design
+        differently.</p>
+    </article>
+
+    <footer class="article-footer">
+      <span>Akash Fokane — Updated Nov 2026</span>
+      <a href="../#contact">Get in touch →</a>
+    </footer>
+  </div>
+
+  <script src="../script.js"></script>
+</body>
+
+</html>
