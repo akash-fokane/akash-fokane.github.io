@@ -7,7 +7,7 @@
   var themeMeta = document.querySelector('meta[name="theme-color"]');
   function applyTheme(t) {
     root.dataset.theme = t;
-    if (themeMeta) themeMeta.setAttribute('content', t === 'light' ? '#f6f4ef' : '#111113');
+    if (themeMeta) themeMeta.setAttribute('content', getComputedStyle(root).getPropertyValue('--bg').trim());
   }
   applyTheme(root.dataset.theme || 'dark');
   document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
@@ -102,36 +102,15 @@
     });
   }
 
-  /* ---------- cursor glow (mouse only) ---------- */
-  var glowEl = document.getElementById('cursorGlow');
-  if (finePointer && glowEl) {
-    var glow = glowEl;
-    var gx = 0, gy = 0, tx = 0, ty = 0, glowRunning = false;
-    function animateGlow() {
-      gx += (tx - gx) * 0.12;
-      gy += (ty - gy) * 0.12;
-      glow.style.transform = 'translate(' + gx + 'px,' + gy + 'px)';
-      if (Math.abs(tx - gx) > 0.5 || Math.abs(ty - gy) > 0.5) {
-        requestAnimationFrame(animateGlow);
-      } else { glowRunning = false; }
-    }
-    window.addEventListener('mousemove', function (e) {
-      tx = e.clientX; ty = e.clientY;
-      glow.classList.add('on');
-      if (reduceMotion) { gx = tx; gy = ty; glow.style.transform = 'translate(' + gx + 'px,' + gy + 'px)'; return; }
-      if (!glowRunning) { glowRunning = true; requestAnimationFrame(animateGlow); }
-    }, { passive: true });
-    document.addEventListener('mouseleave', function () { glow.classList.remove('on'); });
-  }
-
-  /* ---------- reading time (write-up pages) ---------- */
-  var article = document.querySelector('.article');
-  var meta = article && article.querySelector('.meta');
-  if (meta) {
-    var words = article.textContent.trim().split(/\s+/).length;
-    var rt = document.createElement('span');
-    rt.textContent = Math.max(1, Math.round(words / 220)) + ' min read';
-    meta.appendChild(rt);
+  /* ---------- tile glow: follows the cursor inside each tile (mouse only) ---------- */
+  if (finePointer) {
+    document.querySelectorAll('.tile').forEach(function (tile) {
+      tile.addEventListener('pointermove', function (e) {
+        var r = tile.getBoundingClientRect();
+        tile.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        tile.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      }, { passive: true });
+    });
   }
 
   /* ---------- GitHub repo data (public API, no token) ---------- */
@@ -173,23 +152,6 @@
     return n;
   }
 
-  /* repo card on write-up pages */
-  document.querySelectorAll('.repo-card[data-repo]').forEach(function (card) {
-    fetchRepo(card.dataset.repo).then(function (repo) {
-      var desc = card.querySelector('.repo-desc');
-      if (repo.description && desc) { desc.textContent = repo.description; desc.hidden = false; }
-      var meta = card.querySelector('.repo-meta');
-      meta.textContent = '';
-      if (repo.language) {
-        var lang = el('span', 'repo-lang', repo.language);
-        meta.appendChild(lang);
-      }
-      if (repo.stars > 0) meta.appendChild(el('span', null, '★ ' + repo.stars));
-      if (repo.pushed) meta.appendChild(el('span', null, 'updated ' + timeAgo(repo.pushed)));
-      meta.appendChild(el('span', 'repo-go', 'GitHub ↗'));
-    }).catch(function () { /* keep the static fallback */ });
-  });
-
   /* homepage: show "updated …" only for recently active repos */
   var ACTIVE_DAYS = 60;
   document.querySelectorAll('[data-repo-activity]').forEach(function (stack) {
@@ -201,6 +163,29 @@
       }
     }).catch(function () {});
   });
+
+  /* ---------- expandable project entries ---------- */
+  var featured = document.querySelector('.featured');
+  if (featured) {
+    featured.classList.add('js-collapsible');
+    featured.querySelectorAll('.feat-card').forEach(function (card) {
+      var btn = card.querySelector('.feat-toggle');
+      var panel = card.querySelector('.feat-more');
+      if (!btn || !panel) return;
+      function set(open) {
+        card.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', open);
+        panel.inert = !open;
+      }
+      set(false);
+      // whole tile toggles, except clicks on links or while selecting text
+      card.addEventListener('click', function (e) {
+        if (e.target.closest('a')) return;
+        if (String(window.getSelection())) return;
+        set(!card.classList.contains('open'));
+      });
+    });
+  }
 
   /* ---------- copy email ---------- */
   var copyBtn = document.getElementById('copyEmail');

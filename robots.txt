@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /projects/_template.html
 
 Sitemap: https://akash-fokane.github.io/sitemap.xml
